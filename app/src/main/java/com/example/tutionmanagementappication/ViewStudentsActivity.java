@@ -8,6 +8,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -30,10 +31,18 @@ public class ViewStudentsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_students);
 
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbarViewStudents);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("View Students");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
+
+        // View setup
         listView = findViewById(R.id.listViewStudents);
         studentList = new ArrayList<>();
         studentIds = new ArrayList<>();
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, studentList);
+        adapter = new ArrayAdapter<>(this, R.layout.list_item_student, R.id.textViewStudentItem, studentList);
         listView.setAdapter(adapter);
 
         studentsRef = FirebaseDatabase.getInstance().getReference("students");

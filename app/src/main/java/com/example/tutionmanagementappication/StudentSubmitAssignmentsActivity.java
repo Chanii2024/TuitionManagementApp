@@ -8,6 +8,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -25,6 +26,13 @@ public class StudentSubmitAssignmentsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_student_submit_assignments);
 
+        // ✅ Toolbar
+        Toolbar toolbar = findViewById(R.id.toolbarSubmit);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Submit Assignment");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
+
         String studentId = getIntent().getStringExtra("studentId");
         if (studentId == null || studentId.isEmpty()) {
             Toast.makeText(this, "Student ID missing. Please log in again.", Toast.LENGTH_SHORT).show();
@@ -38,7 +46,7 @@ public class StudentSubmitAssignmentsActivity extends AppCompatActivity {
         // Connect UI
         spinnerSubject = findViewById(R.id.spinnerSubject);
         etAssignmentContent = findViewById(R.id.etAssignmentContent);
-        etDriveLink = findViewById(R.id.etDriveLink); // <- NEW: Google Drive Link field
+        etDriveLink = findViewById(R.id.etDriveLink);
         btnSubmitAssignment = findViewById(R.id.btnSubmitAssignment);
 
         // Dropdown

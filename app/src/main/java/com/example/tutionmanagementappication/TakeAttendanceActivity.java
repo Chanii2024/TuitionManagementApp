@@ -1,17 +1,16 @@
 package com.example.tutionmanagementappication;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
-import com.journeyapps.barcodescanner.ScanContract;
-import com.journeyapps.barcodescanner.ScanOptions;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.FirebaseApp;
-
+import com.journeyapps.barcodescanner.ScanContract;
+import com.journeyapps.barcodescanner.ScanOptions;
 
 public class TakeAttendanceActivity extends AppCompatActivity {
 
@@ -20,11 +19,18 @@ public class TakeAttendanceActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
         FirebaseApp.initializeApp(this);
-
         setContentView(R.layout.activity_take_attendance);
+
+        // ✅ Your back button rule implemented
+        Toolbar toolbar = findViewById(R.id.toolbarStudent);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Take Attendance"); // optional title
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true); // shows back arrow
+        }
+        toolbar.setNavigationOnClickListener(v -> finish()); // handles back press
 
         tvResult = findViewById(R.id.tvScanResult);
         btnScan = findViewById(R.id.btnScan);
@@ -34,7 +40,6 @@ public class TakeAttendanceActivity extends AppCompatActivity {
             options.setPrompt("Scan a student QR code");
             options.setBeepEnabled(true);
             options.setOrientationLocked(true);
-            //options.setCaptureActivity(CaptureActivityPortrait.class); // Portrait mode
             barcodeLauncher.launch(options);
         });
     }
@@ -42,7 +47,6 @@ public class TakeAttendanceActivity extends AppCompatActivity {
     private final androidx.activity.result.ActivityResultLauncher<ScanOptions> barcodeLauncher =
             registerForActivityResult(new ScanContract(), result -> {
                 if (result.getContents() != null) {
-                    // Show scanned result (e.g., Student ID or JSON)
                     String studentId = result.getContents();
                     String currentDate = java.time.LocalDate.now().toString();
 
@@ -56,7 +60,6 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                                     tvResult.setText("✔ Attendance saved for " + studentId))
                             .addOnFailureListener(e ->
                                     tvResult.setText("❌ Failed: " + e.getMessage()));
-
                 }
             });
 }

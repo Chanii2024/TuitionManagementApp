@@ -11,6 +11,7 @@ import android.widget.Spinner;
 import android.widget.ArrayAdapter;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -28,6 +29,13 @@ public class AddTeacherActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_teacher);
+
+        // Toolbar
+        Toolbar toolbar = findViewById(R.id.toolbarAddTeacher);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Add Teacher");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         // Initialize Views
         etTeacherId = findViewById(R.id.etTeacherId);
@@ -101,7 +109,6 @@ public class AddTeacherActivity extends AppCompatActivity {
         tRef.child("joinedDate").setValue(joined);
 
         Toast.makeText(this, "Teacher added successfully!", Toast.LENGTH_SHORT).show();
-
         clearFields();
     }
 

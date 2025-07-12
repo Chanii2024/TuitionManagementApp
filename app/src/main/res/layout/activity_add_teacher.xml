@@ -1,104 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="#ffffff">
+    android:orientation="vertical"
+    android:background="#FFFFFF">
 
-    <LinearLayout
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarAddTeacher"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal">
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-        <EditText
-            android:id="@+id/etTeacherId"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="24dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Enter Teacher ID (e.g. T002)"
-            android:inputType="text"
-            android:layout_marginBottom="12dp" />
+            android:orientation="vertical"
+            android:gravity="center">
 
-        <EditText
-            android:id="@+id/etPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Enter Password"
-            android:inputType="textPassword"
-            android:layout_marginBottom="12dp" />
+            <EditText
+                android:id="@+id/etTeacherId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Teacher ID"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:inputType="text"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
 
-        <EditText
-            android:id="@+id/etFullName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Full Name"
-            android:inputType="textPersonName"
-            android:layout_marginBottom="12dp" />
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:inputType="textPassword"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
 
-        <Spinner
-            android:id="@+id/spinnerSubject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp" />
+            <EditText
+                android:id="@+id/etFullName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Full Name"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:inputType="textPersonName"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
 
+            <Spinner
+                android:id="@+id/spinnerSubject"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="16dp"
+                android:padding="12dp" />
 
-        <EditText
-            android:id="@+id/etPhone"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Phone"
-            android:inputType="phone"
-            android:layout_marginBottom="12dp" />
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Phone Number"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:inputType="phone"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
 
-        <EditText
-            android:id="@+id/etEmail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Email"
-            android:inputType="textEmailAddress"
-            android:layout_marginBottom="12dp" />
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Email Address"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:inputType="textEmailAddress"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
 
-        <EditText
-            android:id="@+id/etAddress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Address"
-            android:inputType="textPostalAddress"
-            android:layout_marginBottom="12dp" />
+            <EditText
+                android:id="@+id/etAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Address"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:inputType="textPostalAddress"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
 
-        <EditText
-            android:id="@+id/etJoinedDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:hint="Joined Date"
-            android:focusable="false"
-            android:clickable="true"
-            android:inputType="none"
-            android:layout_marginBottom="24dp" />
+            <EditText
+                android:id="@+id/etJoinedDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Joined Date"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:focusable="false"
+                android:inputType="none"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:layout_marginBottom="24dp" />
 
-        <Button
-            android:id="@+id/btnSave"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="Save Teacher"
-            android:backgroundTint="#6200EE"
-            android:textColor="#FFFFFF" />
-    </LinearLayout>
-</ScrollView>
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Save Teacher"
+                android:backgroundTint="#6200EE"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

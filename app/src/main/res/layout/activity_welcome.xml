@@ -1,50 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFD6D6">
+    android:orientation="vertical"
+    android:background="?attr/colorPrimary"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
 
+    <!-- Top image (full width) -->
     <ImageView
-        android:id="@+id/topWave"
+        android:id="@+id/imgWelcome"
         android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:scaleType="fitXY"
-        android:src="@drawable/top_wave" />
+        android:layout_height="240dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/top_wave"
+        android:contentDescription="Welcome Image"
+        android:layout_marginBottom="48dp" />
 
-    <LinearLayout
-        android:layout_below="@id/topWave"
+    <!-- Welcome Title -->
+    <TextView
+        android:id="@+id/tvWelcomeTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome to Tuition Manager"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Description -->
+    <TextView
+        android:id="@+id/tvWelcomeDesc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Manage attendance, assignments, results and more"
+        android:textColor="#EEEEEE"
+        android:textSize="22sp"
+        android:textAlignment="center"
+        android:gravity="center"
+        android:layout_marginBottom="48dp" />
+
+    <!-- Push button to bottom -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Continue Button -->
+    <Button
+        android:id="@+id/btnContinue"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Welcome"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="#333"
-            android:layout_marginBottom="8dp" />
-
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Manage your tuition center easily.\nTrack students, attendance, and more."
-            android:textColor="#666"
-            android:textAlignment="center"
-            android:layout_marginBottom="24dp" />
-
-
-        <Button
-            android:id="@+id/btnContinue"
-            android:text="Continue →"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="#FF6F61"
-            android:textColor="#fff"
-            android:paddingHorizontal="32dp" />
-    </LinearLayout>
-</RelativeLayout>
+        android:text="Continue"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/rounded_white"
+        android:textSize="20sp"
+        android:padding="12dp"
+        android:layout_marginBottom="16dp" />
+</LinearLayout>

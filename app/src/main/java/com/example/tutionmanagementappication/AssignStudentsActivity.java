@@ -4,8 +4,10 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.*;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.firebase.database.*;
 
@@ -19,7 +21,7 @@ public class AssignStudentsActivity extends AppCompatActivity {
     Button btnSave;
 
     DatabaseReference studentsRef, teachersRef, assignRef;
-    ArrayList< String> studentIds = new ArrayList<>();
+    ArrayList<String> studentIds = new ArrayList<>();
     ArrayList<String> teacherIds = new ArrayList<>();
     ArrayAdapter<String> studentAdapter, subjectAdapter, teacherAdapter;
 
@@ -27,6 +29,13 @@ public class AssignStudentsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_assign_student);
+
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbarAssignStudent);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Assign Student");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         // UI Components
         spinnerStudent = findViewById(R.id.spinnerStudent);
@@ -41,17 +50,11 @@ public class AssignStudentsActivity extends AppCompatActivity {
         teachersRef = FirebaseDatabase.getInstance().getReference("teachers");
         assignRef = FirebaseDatabase.getInstance().getReference("assignments");
 
-        // Load dropdowns
+        // Load students and subjects
         loadStudents();
+        loadSubjectSpinner();
 
-        // Load subjects into spinner
-        subjectAdapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item,
-                getResources().getStringArray(R.array.subject_array));
-        subjectAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerSubject.setAdapter(subjectAdapter);
-
-        // Student dropdown selection
+        // Spinner selection handlers
         spinnerStudent.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -62,7 +65,6 @@ public class AssignStudentsActivity extends AppCompatActivity {
                         String firstName = snapshot.child("firstName").getValue(String.class);
                         String lastName = snapshot.child("lastName").getValue(String.class);
                         String grade = snapshot.child("grade").getValue(String.class);
-
                         etStudentName.setText(firstName + " " + lastName);
                         etGrade.setText(grade);
                     }
@@ -78,7 +80,6 @@ public class AssignStudentsActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {}
         });
 
-        // Subject selection to load relevant teachers
         spinnerSubject.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -103,13 +104,14 @@ public class AssignStudentsActivity extends AppCompatActivity {
 
                 for (DataSnapshot snap : snapshot.getChildren()) {
                     studentIds.add(snap.getKey());
-                    usernames.add(snap.getKey()); // Username = ID
+                    usernames.add(snap.getKey());
                 }
 
                 studentAdapter = new ArrayAdapter<>(AssignStudentsActivity.this,
-                        android.R.layout.simple_spinner_item, usernames);
-                studentAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                        R.layout.spinner_item_dark, usernames);
+                studentAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
                 spinnerStudent.setAdapter(studentAdapter);
+
             }
 
             @Override
@@ -117,6 +119,14 @@ public class AssignStudentsActivity extends AppCompatActivity {
                 Toast.makeText(AssignStudentsActivity.this, "Failed to load students", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void loadSubjectSpinner() {
+        subjectAdapter = new ArrayAdapter<>(this,
+                R.layout.spinner_item_dark,
+                getResources().getStringArray(R.array.subject_array));
+        subjectAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
+        spinnerSubject.setAdapter(subjectAdapter);
     }
 
     private void loadTeachersForSubject(String subject) {
@@ -136,9 +146,10 @@ public class AssignStudentsActivity extends AppCompatActivity {
                 }
 
                 teacherAdapter = new ArrayAdapter<>(AssignStudentsActivity.this,
-                        android.R.layout.simple_spinner_item, teacherNames);
-                teacherAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                        R.layout.spinner_item_dark, teacherNames); // still okay for selected item
+                teacherAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item); // light dropdown!
                 spinnerTeacher.setAdapter(teacherAdapter);
+
             }
 
             @Override

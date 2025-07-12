@@ -8,6 +8,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -21,19 +22,27 @@ public class ViewTeachersActivity extends AppCompatActivity {
 
     ListView listViewTeachers;
     ArrayList<String> teacherList;
+    ArrayList<String> teacherIds;
     ArrayAdapter<String> adapter;
     DatabaseReference teachersRef;
-    ArrayList<String> teacherIds;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_teachers);
 
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbarViewTeachers);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("View Teachers");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
+
+        // View setup
         listViewTeachers = findViewById(R.id.listViewTeachers);
         teacherList = new ArrayList<>();
         teacherIds = new ArrayList<>();
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, teacherList);
+        adapter = new ArrayAdapter<>(this, R.layout.list_item_teacher, R.id.textViewTeacherItem, teacherList);
         listViewTeachers.setAdapter(adapter);
 
         teachersRef = FirebaseDatabase.getInstance().getReference("teachers");
@@ -59,8 +68,9 @@ public class ViewTeachersActivity extends AppCompatActivity {
                     String fullName = teacherSnap.child("fullName").getValue(String.class);
                     String subject = teacherSnap.child("subject").getValue(String.class);
 
-                    teacherList.add("Name: " + fullName + "\nSubject: " + subject);
-                    teacherIds.add(teacherSnap.getKey()); // Teacher ID (same as userId)
+                    teacherList.add("Name: " + (fullName != null ? fullName : "N/A") +
+                            "\nSubject: " + (subject != null ? subject : "N/A"));
+                    teacherIds.add(teacherSnap.getKey());
                 }
 
                 adapter.notifyDataSetChanged();

@@ -11,6 +11,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -28,6 +29,13 @@ public class AddStudentActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_student);
+
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbarAddStudent);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Add Student");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         // Initialize Views
         etStudentId = findViewById(R.id.etStudentId);
@@ -47,14 +55,14 @@ public class AddStudentActivity extends AppCompatActivity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerGrade.setAdapter(adapter);
 
-        // Firebase
+        // Firebase references
         usersRef = FirebaseDatabase.getInstance().getReference("users");
         studentsRef = FirebaseDatabase.getInstance().getReference("students");
 
         // Date picker
         etJoinedDate.setOnClickListener(v -> showDatePicker());
 
-        // Save button
+        // Save button action
         btnSave.setOnClickListener(v -> addStudent());
     }
 
@@ -75,7 +83,7 @@ public class AddStudentActivity extends AppCompatActivity {
         String pass = etPassword.getText().toString().trim();
         String firstName = etFirstName.getText().toString().trim();
         String lastName = etLastName.getText().toString().trim();
-        String grade = spinnerGrade.getSelectedItem().toString(); // Get selected grade
+        String grade = spinnerGrade.getSelectedItem().toString();
         String contact = etContact.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
         String address = etAddress.getText().toString().trim();
@@ -112,7 +120,7 @@ public class AddStudentActivity extends AppCompatActivity {
         etPassword.setText("");
         etFirstName.setText("");
         etLastName.setText("");
-        spinnerGrade.setSelection(0); // Reset to first item
+        spinnerGrade.setSelection(0);
         etContact.setText("");
         etEmail.setText("");
         etAddress.setText("");

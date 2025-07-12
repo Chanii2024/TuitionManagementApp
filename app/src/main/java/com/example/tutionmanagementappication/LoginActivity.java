@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,43 +14,56 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-
 import com.google.firebase.database.ValueEventListener;
 
 public class LoginActivity extends AppCompatActivity {
 
     EditText etUsername, etPassword;
     Button btnLogin;
+    TextView tvForgotPassword;
     DatabaseReference usersRef;
+    TextView tvSignUp;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_login);// If you rename the layout to activity_login.xml, update this line too
+        setContentView(R.layout.activity_login);
 
         // Link UI components
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
+        tvForgotPassword = findViewById(R.id.tvForgotPassword);  // <-- this was missing
 
         // Firebase users reference
         usersRef = FirebaseDatabase.getInstance().getReference("users");
 
-        // Button click event
+        // Login button
         btnLogin.setOnClickListener(v -> loginUser());
+
+        // Forgot Password button
+        tvForgotPassword.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+            startActivity(intent);
+        });
+        tvSignUp = findViewById(R.id.tvSignUp);
+        tvSignUp.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, SignupRequestActivity.class);
+            startActivity(intent);
+        });
+
     }
 
     private void loginUser() {
         String username = etUsername.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
-        // Basic validation
         if (TextUtils.isEmpty(username) || TextUtils.isEmpty(password)) {
             Toast.makeText(this, "Please enter username and password", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Check in Firebase under "users" node
         usersRef.child(username).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
@@ -92,9 +106,8 @@ public class LoginActivity extends AppCompatActivity {
                 return;
         }
 
-        intent.putExtra("studentId", etUsername.getText().toString().trim());
+        intent.putExtra("studentId", etUsername.getText().toString().trim().toLowerCase());
         startActivity(intent);
-
         finish();
     }
 }

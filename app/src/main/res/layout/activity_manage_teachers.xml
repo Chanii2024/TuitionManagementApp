@@ -1,25 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
 
-    <Button
-        android:id="@+id/btnAddTeacher"
+    <!-- Toolbar at the top -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarManageTeachers"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Add New Teacher"
-        android:layout_marginBottom="16dp" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <Button
-        android:id="@+id/btnViewTeachers"
+    <!-- Content below toolbar -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="View Teachers"
-        android:layout_marginBottom="16dp" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
 
+        <Button
+            android:id="@+id/btnAddTeacher"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add New Teacher"
+            android:layout_marginBottom="16dp" />
 
-
+        <Button
+            android:id="@+id/btnViewTeachers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Teachers"
+            android:layout_marginBottom="16dp" />
+    </LinearLayout>
 </LinearLayout>

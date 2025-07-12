@@ -1,118 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@android:color/white"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="@color/white">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <!-- Toolbar with back arrow -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarStudent"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-        <!-- Clean back button -->
-        <Button
-            android:id="@+id/btnBack"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:text="←"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:background="@drawable/rounded_button"
-            android:layout_marginBottom="16dp"
-            android:paddingHorizontal="20dp" />
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="24dp">
 
-        <!-- Welcome banner full width -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@color/primary"
-            android:padding="16dp"
-            android:layout_marginBottom="32dp"
-            android:gravity="center_vertical">
+            android:orientation="vertical">
 
-            <!-- Left side text -->
+            <!-- Welcome banner -->
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_weight="2"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="horizontal"
+                android:background="@color/primary"
+                android:padding="16dp"
+                android:layout_marginBottom="32dp"
+                android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/tvDate"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="2"
                     android:layout_height="wrap_content"
-                    android:text="September 4, 2023"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvWelcomeName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Welcome back!"
-                    android:textStyle="bold"
-                    android:textColor="@color/white"
-                    android:textSize="20sp"
-                    android:layout_marginTop="8dp" />
+                    <TextView
+                        android:id="@+id/tvDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="September 4, 2023"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Always stay updated in your student portal"
-                    android:textColor="@color/white"
-                    android:textSize="14sp"
-                    android:layout_marginTop="4dp" />
+                    <TextView
+                        android:id="@+id/tvWelcomeName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome back!"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:textSize="20sp"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Always stay updated in your student portal"
+                        android:textColor="@android:color/white"
+                        android:textSize="14sp"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/ic_student_avatar"
+                    android:layout_marginStart="16dp"
+                    android:scaleType="centerCrop"
+                    android:background="@drawable/rounded_button"
+                    android:padding="8dp" />
             </LinearLayout>
 
-            <!-- Right side image -->
-            <ImageView
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:src="@drawable/ic_student_avatar"
-                android:layout_marginStart="16dp"
-                android:scaleType="centerCrop"
-                android:background="@drawable/rounded_button"
-                android:padding="8dp" />
+            <!-- Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <Button
+                    android:id="@+id/btnViewAttendance"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="View Attendance"
+                    android:backgroundTint="#D1C4E9"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnViewAssignments"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="View Assignments"
+                    android:backgroundTint="#D1C4E9"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnViewResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="View Results"
+                    android:backgroundTint="#D1C4E9"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnSubmitAssignments"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="Submit Assignments"
+                    android:backgroundTint="#D1C4E9"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnViewMaterials"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="View Course Materials"
+                    android:backgroundTint="#D1C4E9"
+                    android:textColor="@android:color/white" />
+
+            </LinearLayout>
         </LinearLayout>
-
-        <!-- Dashboard buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-
-            <Button
-                android:id="@+id/btnViewAttendance"
-                style="@style/ThemedDashboardButton"
-                android:text="View Attendance" />
-
-            <Button
-                android:id="@+id/btnViewAssignments"
-                style="@style/ThemedDashboardButton"
-                android:text="View Assignments" />
-
-            <Button
-                android:id="@+id/btnViewResults"
-                style="@style/ThemedDashboardButton"
-                android:text="View Results" />
-
-            <Button
-                android:id="@+id/btnSubmitAssignments"
-                style="@style/ThemedDashboardButton"
-                android:text="Submit Assignments" />
-
-            <Button
-                android:id="@+id/btnViewMaterials"
-                style="@style/ThemedDashboardButton"
-                android:text="View Course Materials" />
-
-            <Button
-                android:id="@+id/btnNotifications"
-                style="@style/ThemedDashboardButton"
-                android:text="Notifications" />
-        </LinearLayout>
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

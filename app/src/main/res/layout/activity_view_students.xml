@@ -3,13 +3,23 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#ffffff">
+    android:background="#FFFFFF">
 
+    <!-- Toolbar at top -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarViewStudents"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <!-- List of students -->
     <ListView
         android:id="@+id/listViewStudents"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:divider="@android:color/darker_gray"
-        android:dividerHeight="1dp"/>
+        android:divider="#DDDDDD"
+        android:dividerHeight="1dp"
+        android:padding="16dp"
+        android:textAlignment="center" />
 </LinearLayout>

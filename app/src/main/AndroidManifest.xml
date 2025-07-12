@@ -29,9 +29,17 @@
         </activity>
 
         <activity android:name=".LoginActivity" />
+        <activity
+            android:name=".ForgotPasswordActivity"
+            android:parentActivityName=".LoginActivity" />
+        <activity android:name=".AdminUpdateStudentPasswordActivity"
+            android:parentActivityName=".AdminDashboardActivity" />
+
+
         <activity android:name=".AdminDashboardActivity" />
         <activity android:name=".TeacherDashboardActivity"/>
         <activity android:name=".StudentDashboardActivity" />
+        <activity android:name=".SignupRequestActivity" />
         <activity android:name=".ManageUsersActivity" />
         <activity android:name=".AssignStudentsActivity" />
         <activity android:name=".ReportsActivity" />

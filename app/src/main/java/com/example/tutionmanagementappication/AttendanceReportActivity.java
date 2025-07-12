@@ -2,13 +2,22 @@ package com.example.tutionmanagementappication;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.database.*;
+import androidx.appcompat.widget.Toolbar;
+
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.database.DataSnapshot;
+
+import java.util.HashMap;
 
 public class AttendanceReportActivity extends AppCompatActivity {
 
@@ -23,6 +32,15 @@ public class AttendanceReportActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_attendance_report);
 
+        // ✅ Toolbar with Back Button
+        Toolbar toolbar = findViewById(R.id.toolbarStudent);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Attendance Report");
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        toolbar.setNavigationOnClickListener(v -> finish());
+
         attendanceContainer = findViewById(R.id.attendanceContainer);
         tvPresentCount = findViewById(R.id.tvPresentCount);
         tvAbsentCount = findViewById(R.id.tvAbsentCount);
@@ -30,11 +48,33 @@ public class AttendanceReportActivity extends AppCompatActivity {
         tvClassName = findViewById(R.id.tvClassName);
         btnSubmitAttendance = findViewById(R.id.btnSubmitAttendance);
 
-        // Optional: Set today's date and sample class name
-        tvDate.setText("📅 " + java.time.LocalDate.now().toString());
+        // Set today's date and sample class name
+        String dateToday = java.time.LocalDate.now().toString();
+        tvDate.setText("📅 " + dateToday);
         tvClassName.setText("📘 Basic of Geometry Class");
 
         fetchAttendanceFromFirebase();
+
+        // ✅ Button logic to save attendance summary by date
+        btnSubmitAttendance.setOnClickListener(v -> {
+            DatabaseReference summaryRef = FirebaseDatabase.getInstance()
+                    .getReference("attendance_summary")
+                    .child(dateToday); // Save by date
+
+            HashMap<String, Object> summary = new HashMap<>();
+            summary.put("presentCount", presentCount);
+            summary.put("absentCount", absentCount);
+            summary.put("className", "Basic of Geometry Class");
+
+            summaryRef.setValue(summary)
+                    .addOnSuccessListener(unused -> {
+                        Toast.makeText(this, "✅ Attendance for " + dateToday + " saved!", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .addOnFailureListener(e -> {
+                        Toast.makeText(this, "❌ Failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    });
+        });
     }
 
     private void fetchAttendanceFromFirebase() {
@@ -79,7 +119,6 @@ public class AttendanceReportActivity extends AppCompatActivity {
     }
 
     private void addStudentRow(String studentId, String date, String status) {
-        // Card layout
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(24, 24, 24, 24);
@@ -92,24 +131,19 @@ public class AttendanceReportActivity extends AppCompatActivity {
         cardParams.setMargins(0, 0, 0, 24);
         card.setLayoutParams(cardParams);
 
-        // Student info
         TextView tvId = new TextView(this);
         tvId.setText("👤 " + studentId);
         tvId.setTextSize(16);
         tvId.setTextColor(Color.BLACK);
         tvId.setPadding(0, 0, 0, 8);
 
-        // Date and status
         TextView tvDateStatus = new TextView(this);
         tvDateStatus.setText("📅 " + date + " — " + status);
         tvDateStatus.setTextSize(14);
         tvDateStatus.setTextColor(Color.DKGRAY);
 
-        // Add to card
         card.addView(tvId);
         card.addView(tvDateStatus);
-
-        // Add to container
         attendanceContainer.addView(card);
     }
 }

@@ -5,25 +5,32 @@ import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 public class ManageStudentsActivity extends AppCompatActivity {
 
-    Button btnAddTeacher, btnViewTeachers;
+    Button btnAddStudent, btnViewStudents;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_manage_students);
 
-        btnAddTeacher = findViewById(R.id.btnAddStudent);
-        btnViewTeachers = findViewById(R.id.btnViewStudents);
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbarManageStudents);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Manage Students");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
-        btnAddTeacher.setOnClickListener(v -> {
-            startActivity(new Intent(this, AddStudentActivity.class));
-        });
+        // Button logic
+        btnAddStudent = findViewById(R.id.btnAddStudent);
+        btnViewStudents = findViewById(R.id.btnViewStudents);
 
-        btnViewTeachers.setOnClickListener(v -> {
-            startActivity(new Intent(this, ViewStudentsActivity.class));
-        });
+        btnAddStudent.setOnClickListener(v ->
+                startActivity(new Intent(this, AddStudentActivity.class)));
+
+        btnViewStudents.setOnClickListener(v ->
+                startActivity(new Intent(this, ViewStudentsActivity.class)));
     }
 }

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    card_view:cardCornerRadius="30dp"
+    card_view:cardElevation="6dp"
+    android:layout_marginHorizontal="10dp"
+    android:layout_marginBottom="14dp">
+
+    <!-- Container that will receive background color dynamically -->
+    <RelativeLayout
+        android:id="@+id/cardContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:background="@color/white"
+        android:clipToOutline="true">
+
+        <!-- Left circular icon block -->
+        <LinearLayout
+            android:id="@+id/iconBox"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/avatarIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_avatar"
+                android:tint="@android:color/white"
+                android:scaleType="centerInside" />
+
+        </LinearLayout>
+
+
+        <!-- Text block -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/iconBox"
+            android:layout_marginStart="12dp"
+            android:layout_toStartOf="@id/deleteButton"
+            android:layout_centerVertical="true">
+
+            <TextView
+                android:id="@+id/assignmentTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Math Quiz"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#000000" />
+
+            <TextView
+                android:id="@+id/assignmentLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="www.example.com"
+                android:textSize="14sp"
+                android:textColor="#333333" />
+        </LinearLayout>
+
+        <!-- Delete button -->
+        <ImageView
+            android:id="@+id/deleteButton"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_close"
+            android:tint="#333333" />
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>
